@@ -1,0 +1,15 @@
+Este, como se puede apreciar, es uno de los proyectos más alternativos. Soy un gran aficionado a la Fórmula 1 
+(sí, ha sido un año duro) y me pregunté qué aspecto tendría el campeonato si todas las sesiones dieran puntos.
+Decidí comprobarlo por mí mismo.
+
+Apliqué la decisión de que el sistema de puntuación fuese el mismo que en el campeonato tradicional.
+Es decir, los entrenamientos y las clasificaciones darían los mismos puntos que las carreras normales,
+y las clasificaciones al sprint darían los mismos puntos que las carreras al sprint.
+Lo decidí así porque es un sistema simple, comprensible y porque resta algo de valor al sprint,
+formato que disgusta a aficionados y pilotos por igual.
+El resultado del campeonato es el de la presente visualización.
+
+He decidido incluir este proyecto en el portfolio porque, si bien no existe ningún dato espacial,
+demuestra habilidades que son aplicables al entorno de los datos espaciales. El tratamiento de los datos, 
+que han sido depurados y ordenados, la toma de decisiones basadas en el contexto, la exploración de herramientas
+de visualización avanzadas o la gestión sostenida de bases de datos son algunas de esas habilidades.
