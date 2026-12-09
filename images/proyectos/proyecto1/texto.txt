@@ -1,0 +1,13 @@
+Para este proyecto, me encontré con el interés de realizar un mapa bivariado,
+y con algunos elementos que podrían ser interesantes, como una capa de paradas
+de autobús del área metropolitana de Madrid. Decidí que podía ser muy chulo ver
+una comparación entre la densidad de población y la presencia de paradas de bus
+a escala de sección censal.
+
+Para poder ver una zona pequeña y bien apreciable en un mapa, decidí centrarme en
+un único distrito de la ciudad de Madrid, en concreto Carabanchel. Lo escogí
+por la familiaridad que tiene para mí, y por mi concepción de que podía ser un
+territorio de fuertes contrastes que me diera un mapa aprovechable.
+
+Con esto en mente, descargué las cartografías de las secciones censales de Madrid
+del INE.

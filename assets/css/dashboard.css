@@ -1,0 +1,379 @@
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+  --bg: #1b1f22;
+  --bg-card: #252a2e;
+  --border: #3a4045;
+  --border-hover: #6b7280;
+  --text: #e8e6e3;
+  --text-muted: #a09e9a;
+  --text-dim: #787672;
+  --text-strong: #fefefe;
+  --acento: #d48c5e;
+  --blue: #558fa4;
+  --green: #7c9a7e;
+  --yellow: #d1a15d;
+  --orange: #f9a250;
+  --red: #c26d5c;
+  --magenta: #9b7b98;
+
+  --radius: 2px;
+  --gap: 20px;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   Cabecera
+   ========================================================= */
+.header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 20px;
+}
+
+.header h1 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(124, 154, 126, 0.4); }
+  50%      { opacity: .6; box-shadow: 0 0 0 6px rgba(124, 154, 126, 0); }
+}
+
+/* =========================================================
+   Grid de KPIs
+   ========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+  margin-bottom: 30px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: transform .2s, border-color .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--acento);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.metric-value {
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-delta {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.metric-delta.up   { color: var(--red); }
+.metric-delta.down { color: var(--green); }
+.metric-delta.flat { color: var(--text-dim); }
+
+/* =========================================================
+   Layout de gráficos
+   ========================================================= */
+.charts {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: 30px;
+}
+
+.charts--two-one { grid-template-columns: 2fr 1fr; }
+.charts--half    { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 800px) {
+  .charts--two-one,
+  .charts--half {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  font-size: 0.9rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-strong);
+  border-bottom: 1px dotted var(--border);
+  padding-bottom: 8px;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.canvas-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =========================================================
+   Doughnut AQI
+   ========================================================= */
+.doughnut-box { height: 340px; }
+
+.doughnut-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.doughnut-wrap canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.doughnut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.doughnut-center .big {
+  font-size: 2.2rem;
+  font-weight: 400;
+  font-family: Georgia, serif;
+}
+
+.doughnut-center .small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   Gauges (barras horizontales)
+   ========================================================= */
+.gauges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.gauge-row {
+  font-size: 0.85rem;
+}
+
+.gauge-row .top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--text-strong);
+  font-family: 'Courier New', monospace;
+}
+
+.bar {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  transition: width .6s ease, background .6s;
+}
+
+/* =========================================================
+   Mapa
+   ========================================================= */
+.map-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+#map {
+  flex: 1;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+/* Estilos Leaflet adaptados al tema oscuro */
+.leaflet-container {
+  background: var(--bg);
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-tip { background: var(--bg-card); }
+.leaflet-popup-content { font-size: 0.85rem; }
+.leaflet-popup-content b { color: var(--acento); }
+
+.leaflet-control-attribution {
+  background: rgba(27, 31, 34, 0.9) !important;
+  color: var(--text-dim) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-muted) !important;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 35px;
+  right: 35px;
+  z-index: 500;
+  background: rgba(37, 42, 46, 0.95);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 0.7rem;
+  color: var(--text-strong);
+  font-family: 'Courier New', monospace;
+}
+
+.map-legend div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.map-legend .sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   Log de alertas
+   ========================================================= */
+.log-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.log {
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+}
+
+.log-item {
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--border);
+  color: var(--text-muted);
+}
+
+.log-item:last-child { border-bottom: none; }
+
+.log-item .time {
+  color: var(--text-dim);
+  margin-right: 10px;
+}
+
+.tag {
+  padding: 2px 6px;
+  border-radius: 1px;
+  font-size: 0.7rem;
+  margin-right: 10px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+.tag.ok   { background: #14532d; color: var(--green); }
+.tag.warn { background: #78350f; color: var(--yellow); }
+.tag.err  { background: #7f1d1d; color: var(--red); }
+
+.loading { color: var(--text-dim); font-size: 0.85rem; font-style: italic; }
+.error   { color: var(--red); font-size: 0.85rem; }
